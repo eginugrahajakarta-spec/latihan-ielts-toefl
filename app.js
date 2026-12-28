@@ -92,7 +92,7 @@ const nav=D=>`<nav class="nav" aria-label="Nomor soal">${N.map(q=>`<button data-
 if(x.done){document.body.className=cls;
 const draw=()=>{head(`${HOME}<a href="#${e}${n}">${e==="i"?"IELTS":"TOEFL ITP"} TO ${n}</a>`,`Hasil ${NAME[e][s]}`,"",cls);
 const P=e==="i"?d[s][part]:null;
-app(`<div class="wrap"><div class="score"><div class="v">${e==="i"?fb(x.band):x.sc}</div><div class="m"><b>${x.raw}/${N.length}</b><span>jawaban benar</span></div><div class="m"><b>${mmss(x.el)}</b><span>waktu${x.prac?" (mode latihan)":""}</span></div><div><p class="small">${e==="i"?"Band memakai tabel perkiraan; batas resmi sedikit berbeda tiap versi tes.":"Skor konversi 31–"+(s==="R"?67:68)+", perkiraan karena tabel resmi ETS berbeda tiap edisi."}</p></div></div>
+app(`<div class="wrap"><div class="score"><div class="v">${e==="i"?fb(x.band):x.sc}</div><div class="m"><b>${x.raw}/${N.length}</b><span>jawaban benar</span></div><div class="m"><b>${mmss(x.el)}</b><span>waktu${x.prac?" (mode latihan)":""}</span></div><div><p class="small">${e==="i"?"Band memakai tabel konversi resmi dari IDP; batasnya bisa sedikit berbeda tiap versi tes.":"Skor konversi 31–"+(s==="R"?67:68)+", memakai tabel resmi ETS (2020); tabelnya bisa sedikit berbeda tiap edisi."}</p></div></div>
 <div class="scroll"><table><tr><th>Bagian</th><th>Benar</th></tr>${parts.map(p=>`<tr><td>${p.t}</td><td>${p.ns.filter(q=>isOk(e,s,d,A,q,ix)).length}/${p.ns.length}</td></tr>`).join("")}</table></div>
 <div class="row"><a class="btn main" href="#${e}${n}">Kembali ke TO ${n}</a></div>
 <div class="sec"><h2>Pembahasan</h2></div><div class="tabs">${parts.map((p,i)=>`<button data-p="${i}" class="${i===part?"on":""}">${p.t}</button>`).join("")}</div>
