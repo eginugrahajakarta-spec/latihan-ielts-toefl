@@ -1,0 +1,15 @@
+const V="itp-app-1ab5ede21f",AV="itp-audio",F=["./", "app.js", "book.js", "core.js", "d/catalog.json", "d/cues.json", "d/i1.json", "d/i2.json", "d/i3.json", "d/i4.json", "d/i5.json", "d/i6.json", "d/i7.json", "d/materi.json", "d/t1.json", "d/t2.json", "d/t3.json", "d/t4.json", "d/t5.json", "d/t6.json", "fonts/fonts.css", "fonts/inter-latin-1.woff2", "fonts/inter-latin-ext-0.woff2", "fonts/outfit-latin-3.woff2", "fonts/outfit-latin-ext-2.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "lib/lame.js", "lib/pdf.min.mjs", "lib/pdf.worker.min.mjs", "manifest.json", "speak.js", "style.css"];
+
+const inst=async()=>{const c=await caches.open(V);await Promise.all(F.map(async f=>{const r=await fetch(f,{cache:"reload"});if(!r.ok)throw Error(f);await c.put(f,r)}));await self.skipWaiting()};
+/* drop old app versions and recordings that have been replaced */
+const act=async()=>{for(const k of await caches.keys())if(k.startsWith("itp-")&&k!==V&&k!==AV)await caches.delete(k);
+try{const cue=await (await (await caches.open(V)).match("d/cues.json")).json(),c=await caches.open(AV);for(const q of await c.keys()){const u=new URL(q.url),f=u.pathname.split("/").pop().replace(".mp3","");if(!cue[f]||cue[f].h!==u.searchParams.get("v"))await c.delete(q)}}catch(e){}
+await self.clients.claim()};
+const audio=async(q,range)=>{const c=await caches.open(AV);let r=await c.match(q.url);if(!r){if(range)return fetch(q);r=await fetch(q);if(r.status===200)await c.put(q.url,r.clone());return r}
+if(!range)return r;const b=await r.blob(),m=/bytes=(\d*)-(\d*)/.exec(range)||[],n=b.size,s=m[1]?+m[1]:m[2]?n-m[2]:0,z=m[1]&&m[2]?Math.min(+m[2],n-1):n-1;
+return new Response(b.slice(s,z+1),{status:206,headers:{"Content-Type":"audio/mpeg","Content-Range":`bytes ${s}-${z}/${n}`,"Content-Length":z-s+1,"Accept-Ranges":"bytes"}})};
+self.addEventListener("install",e=>e.waitUntil(inst()));self.addEventListener("activate",e=>e.waitUntil(act()));
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
+if(u.pathname.includes("/offline/")){e.respondWith(caches.open("off-itp-1").then(c=>c.match(e.request.url)).then(r=>r||fetch(e.request)));return}
+if(u.pathname.includes("/audio/")){e.respondWith(audio(e.request,e.request.headers.get("range")));return}
+e.respondWith(caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==="navigate"?c.match("./"):null)||fetch(e.request))))});
