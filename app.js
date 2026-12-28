@@ -7,15 +7,15 @@ const app=h=>{$("app").innerHTML=h};const HOME='<a href="#">Beranda</a>';
 const sk=(e,n,s)=>`${e}${n}-${s}`;
 function secRes(e,n,s){const x=S.ses[sk(e,n,s)];if(!x||!x.done)return null;if(x.raw!=null){if(e==="t")x.sc=CV[s][x.raw];else if(s==="L"||s==="R")x.band=band(s,x.raw)}return x}
 function overall(e,n){const r=ORD[e].map(s=>secRes(e,n,s));if(e==="i"){const b=r.map(x=>x&&x.band);return b.every(v=>v!=null)?half(b.reduce((a,c)=>a+c,0)/4):null}return r.every(Boolean)?Math.round(r.reduce((a,x)=>a+x.sc,0)*10/3):null}
-function home(){head("","Latihan IELTS Academic & TOEFL ITP","Belajar materinya, lalu ukur diri dengan simulasi berwaktu yang mengikuti format, jumlah soal, dan penilaian tes asli.");
+function home(){head("",`<span class="logo"><img src="icons/icon-192.png" alt="" width="76" height="76"><span>Latihan IELTS Academic & TOEFL ITP</span></span>`,"Belajar materinya, lalu ukur diri dengan simulasi berwaktu yang mengikuti format, jumlah soal, dan penilaian tes asli.");
 const d=e=>CAT[e].filter(n=>ORD[e].some(s=>secRes(e,n,s))).length;
 app(`<div class="wrap"><div class="grid">
-<a class="card big" style="--b:var(--mtbg);--c:var(--mt)" href="#materi"><h2>Materi</h2><p>Format tes, strategi tiap jenis soal, tata bahasa, dan contoh yang dibahas.</p></a>
-<a class="card big" style="--b:var(--iebg);--c:var(--ie)" href="#ielts"><h2>TO IELTS Academic</h2><p>${CAT.i.length} TO: Listening beraudio, Reading, Writing, dan Speaking dengan rekaman.</p><span class="st">${d("i")} TO sudah dicoba</span></a>
-<a class="card big" style="--b:var(--tfbg);--c:var(--tf)" href="#toefl"><h2>TO TOEFL ITP</h2><p>${CAT.t.length} TO: 140 soal, 115 menit, tiga section, skor 310–677.</p><span class="st">${d("t")} TO sudah dicoba</span></a>
-<a class="card big" style="--b:var(--vobg);--c:var(--vo)" href="#kata"><h2>Kosakata</h2><p>570 kata AWL dan 733 kata NAWL dengan arti, contoh kalimat, dan kuis acak.</p><span class="st">${Object.keys(S.hafal||{}).length} kata sudah hafal</span></a>
-<a class="card big" style="--b:var(--vdbg);--c:var(--vd)" href="#video"><h2>Video</h2><p>Tutorial IELTS dan latihan mendengar dari YouTube. Perlu internet.</p></a>
-<a class="card big" style="--b:var(--bkbg);--c:var(--bk)" href="#buku"><h2>Buku asli IELTS 18–21</h2><p>Kerjakan tes asli dari PDF dan audio milikmu sendiri, dengan timer dan skor.</p></a></div>
+<a class="card big" style="--b:var(--mtbg);--c:var(--mt)" href="#materi"><div class="bh">${IC.materi}<h2>Materi</h2></div><p>Format tes, strategi tiap jenis soal, tata bahasa, dan contoh yang dibahas.</p></a>
+<a class="card big" style="--b:var(--iebg);--c:var(--ie)" href="#ielts"><div class="bh">${IC.ielts}<h2>TO IELTS Academic</h2></div><p>${CAT.i.length} TO: Listening beraudio, Reading, Writing, dan Speaking dengan rekaman.</p><span class="st">${d("i")} TO sudah dicoba</span></a>
+<a class="card big" style="--b:var(--tfbg);--c:var(--tf)" href="#toefl"><div class="bh">${IC.toefl}<h2>TO TOEFL ITP</h2></div><p>${CAT.t.length} TO: 140 soal, 115 menit, tiga section, skor 310–677.</p><span class="st">${d("t")} TO sudah dicoba</span></a>
+<a class="card big" style="--b:var(--vobg);--c:var(--vo)" href="#kata"><div class="bh">${IC.kata}<h2>Kosakata</h2></div><p>570 kata AWL dan 733 kata NAWL dengan arti, contoh kalimat, dan kuis acak.</p><span class="st">${Object.keys(S.hafal||{}).length} kata sudah hafal</span></a>
+<a class="card big" style="--b:var(--vdbg);--c:var(--vd)" href="#video"><div class="bh">${IC.video}<h2>Video</h2></div><p>Tutorial IELTS dan latihan mendengar dari YouTube. Perlu internet.</p></a>
+<a class="card big" style="--b:var(--bkbg);--c:var(--bk)" href="#buku"><div class="bh">${IC.buku}<h2>Buku asli IELTS 18–21</h2></div><p>Kerjakan tes asli dari PDF dan audio milikmu sendiri, dengan timer dan skor.</p></a></div>
 <p class="muted small" style="margin-top:20px">Progres tersimpan di browser perangkat ini. IELTS, TOEFL, dan TOEFL ITP adalah merek milik pemiliknya masing-masing; soal TO di aplikasi ini ditulis baru dan bukan soal resmi. Suara penguji dan percakapan dibuat dengan AI.</p><div id="inst"></div></div>`);
 if(DEFER){$("inst").innerHTML='<button class="btn" id="bi">Pasang sebagai aplikasi</button>';$("bi").onclick=()=>{DEFER.prompt();DEFER=null}}}
 function list(e){const I=e==="i";head(HOME,I?"TO IELTS Academic":"TO TOEFL ITP",I?"Empat bagian seperti tes asli: Listening, Reading, Writing, Speaking.":"Format Level 1: 140 soal pilihan ganda dalam 115 menit.",I?"ie":"tf");

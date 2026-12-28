@@ -21,6 +21,8 @@ body.exam header{display:none}body.exam main{padding:0}
 .card h3{font-size:20px}.card p{margin:0;color:var(--soft);font-size:15px}
 .card .st{margin-top:auto;padding-top:8px;font-weight:600;font-size:14px}
 .big{padding:22px;border:0;gap:8px;background:var(--b)}.big h2{font-size:26px;color:var(--c)}.big p{color:var(--ink)}
+.bh{display:flex;align-items:center;gap:14px}.ic{width:58px;height:58px;flex:none;filter:drop-shadow(0 3px 5px rgb(15 20 60/.22))}
+.logo{display:flex;align-items:center;gap:16px}.logo img{width:clamp(60px,9vw,76px);height:auto;flex:none;filter:drop-shadow(0 4px 8px rgb(15 20 60/.25))}
 .sec{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin:30px 0 12px}.sec h2{font-size:24px}.sec span{color:var(--soft);font-size:15px}.sec:first-child{margin-top:0}
 .btn{min-height:44px;border-radius:9px;border:1.5px solid var(--ink);background:transparent;padding:8px 16px;font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
 .btn.main{background:var(--ac);border-color:var(--ac);color:var(--on)}.btn:disabled{opacity:.5}
