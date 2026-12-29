@@ -7,7 +7,7 @@ const app=h=>{$("app").innerHTML=h};const HOME='<a href="#">Beranda</a>';
 const sk=(e,n,s)=>`${e}${n}-${s}`;
 function secRes(e,n,s){const x=S.ses[sk(e,n,s)];if(!x||!x.done)return null;if(x.raw!=null){if(e==="t")x.sc=CV[s][x.raw];else if(s==="L"||s==="R")x.band=band(s,x.raw)}return x}
 function overall(e,n){const r=ORD[e].map(s=>secRes(e,n,s));if(e==="i"){const b=r.map(x=>x&&x.band);return b.every(v=>v!=null)?half(b.reduce((a,c)=>a+c,0)/4):null}return r.every(Boolean)?Math.round(r.reduce((a,x)=>a+x.sc,0)*10/3):null}
-function home(){head("",`<span class="logo"><img src="icons/icon-192.png" alt="" width="76" height="76"><span>Eginglish</span></span>`,"Latihan IELTS Academic dan TOEFL ITP. Belajar materinya, lalu ukur diri dengan simulasi berwaktu yang mengikuti format, jumlah soal, dan penilaian tes asli.");
+function home(){head("",`<span class="logo"><img src="icons/icon-192.png" alt="" width="76" height="76"><span>Eginglish</span></span>`,'Latihan IELTS Academic dan TOEFL ITP bersama Egi (follow Instagram <a href="https://www.instagram.com/eginugraha.id" target="_blank" rel="noopener">@eginugraha.id</a>). Belajar materinya, lalu ukur diri dengan simulasi berwaktu yang mengikuti format, jumlah soal, dan penilaian tes asli.');
 const d=e=>CAT[e].filter(n=>ORD[e].some(s=>secRes(e,n,s))).length;
 app(`<div class="wrap"><div id="inst"></div><div class="grid">
 <a class="card big jcard" style="--b:var(--jbg);--c:var(--jc)" href="#jalur"><div class="bh">${IC.jalur}<h2>Jalur Belajar</h2></div><p>Belajar seperti main game, dari nol sampai mahir: 10 tahap, 100 unit, bos, streak, dan ulangan berjarak.</p><span class="st">${S.jl&&S.jl.xp?S.jl.xp+" XP, "+streak()+" hari beruntun":"Mulai lima menit pertama"}</span></a>
