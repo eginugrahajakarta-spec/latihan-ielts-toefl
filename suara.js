@@ -5,9 +5,11 @@ const ISP='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><p
 async function suLoad(){if(!SU){try{SU=await getJ("d/suara.json")}catch(e){SU=null}}return SU}
 const acx=()=>{if(!ACX)ACX=new (window.AudioContext||window.webkitAudioContext)();if(ACX.state==="suspended")ACX.resume();return ACX};
 const sufile=f=>{let p=BUF.get(f);if(!p){p=fetch("suara/"+f).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>acx().decodeAudioData(b));p.catch(()=>BUF.delete(f));BUF.set(f,p);if(BUF.size>10)BUF.delete(BUF.keys().next().value)}else{BUF.delete(f);BUF.set(f,p)}return p};
-const hush=()=>{if(SRC){try{SRC.onended=null;SRC.stop()}catch(e){}SRC=null}};
+const hush=()=>{if(SLOW)SLOW.halt();if(SRC){try{SRC.onended=null;SRC.stop()}catch(e){}SRC=null}};
 /* putar potongan; janji selesai ketika suaranya habis */
 let PN=0;async function playCut(f,s,d,rate){const c=acx(),n=++PN;hush();const b=await sufile(f);if(n!==PN)return false;return new Promise(ok=>{const x=c.createBufferSource();x.buffer=b;if(rate&&rate!==1)x.playbackRate.value=rate;x.connect(c.destination);SRC=x;x.onended=()=>{if(SRC===x)SRC=null;ok(true)};x.start(0,Math.max(0,s-.03),d+.12)})}
+/* pelan tanpa mengubah tinggi suara: lewat <audio> */
+let SLOW=null;async function playSlow(f,s,d){hush();PN++;const r=await fetch("suara/"+f);if(!r.ok)throw Error(r.status);const u=URL.createObjectURL(await r.blob()),a=new Audio(u);SLOW=a;a.preload="auto";a.playbackRate=.72;a.preservesPitch=true;return new Promise((ok,no)=>{const end=()=>{a.pause();URL.revokeObjectURL(u);if(SLOW===a)SLOW=null;ok(true)};a.onloadedmetadata=()=>{a.currentTime=Math.max(0,s-.03);a.playbackRate=.72;a.play().catch(no)};a.ontimeupdate=()=>{if(a.currentTime>=s+d+.08)end()};a.onended=end;a.onerror=no;a.halt=end})}
 function robot(t,a){if(!("speechSynthesis" in window)){toast("Suaranya belum tersimpan. Sambungkan internet dulu.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=a==="gb"?"en-GB":"en-US";speechSynthesis.speak(u)}
 async function sayV(k,i,a){a=a||S.aks||"us";const D=SU&&SU[k]&&SU[k][a];if(!D)return;const [s,d]=D.c[i];try{await playCut(D.f[Math.floor(i/D.n)],s,d)}catch(e){const x=VOC&&VOC[i];if(x)robot(k==="w"?x.w:x.e.replace(/\*/g,""),a)}}
 /* ---- bunyi permainan: dibuat langsung, tanpa berkas ---- */
