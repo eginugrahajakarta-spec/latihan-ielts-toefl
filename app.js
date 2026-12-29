@@ -17,7 +17,7 @@ app(`<div class="wrap"><div id="inst"></div><div class="grid">
 <a class="card big" style="--b:var(--vobg);--c:var(--vo)" href="#kata"><div class="bh">${IC.kata}<h2>Kosakata</h2></div><p>570 kata AWL dan 733 kata NAWL dengan arti, contoh kalimat, dan kuis acak.</p><span class="st">${Object.keys(S.hafal||{}).length} kata sudah hafal</span></a>
 <a class="card big" style="--b:var(--vdbg);--c:var(--vd)" href="#video"><div class="bh">${IC.video}<h2>Video</h2></div><p>Video YouTube apa pun dengan transkrip yang bisa diketuk dan pengulangan bagian untuk menirukan.</p></a>
 <a class="card big" style="--b:var(--bkbg);--c:var(--bk)" href="#buku"><div class="bh">${IC.buku}<h2>Buku asli IELTS 18–21</h2></div><p>Kerjakan tes asli dari PDF dan audio milikmu sendiri, dengan timer dan skor.</p></a></div>
-<p class="muted small" style="margin-top:20px">Progres tersimpan di browser perangkat ini. IELTS, TOEFL, dan TOEFL ITP adalah merek milik pemiliknya masing-masing; soal TO di aplikasi ini ditulis baru dan bukan soal resmi. Suara penguji dan percakapan dibuat dengan AI.</p></div>`);
+<p class="muted small" style="margin-top:20px">Progres yang dikerjakan tersimpan di aplikasi perangkat ini.</p></div>`);
 instBox()}
 /* ---- pasang sebagai aplikasi ---- */
 const inApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
